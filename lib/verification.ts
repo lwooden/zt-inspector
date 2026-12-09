@@ -1,6 +1,6 @@
 export const VERIFICATION_ROLES = [
-  "project_manager",
   "product_manager",
+  "project_manager",
   "zt_lead",
 ] as const;
 
@@ -50,8 +50,8 @@ export function isFullyVerified(verification: StatementVerification): boolean {
 export function nextVerificationRole(
   verification: StatementVerification,
 ): VerificationRole | null {
-  if (verification.projectManagerAt == null) return "project_manager";
   if (verification.productManagerAt == null) return "product_manager";
+  if (verification.projectManagerAt == null) return "project_manager";
   if (verification.ztLeadAt == null) return "zt_lead";
   return null;
 }
@@ -108,12 +108,12 @@ export function applyVerificationClear(
   }
 
   const next: StatementVerification = { ...current };
-  if (role === "project_manager") {
+  if (role === "product_manager") {
+    next.productManagerAt = null;
     next.projectManagerAt = null;
-    next.productManagerAt = null;
     next.ztLeadAt = null;
-  } else if (role === "product_manager") {
-    next.productManagerAt = null;
+  } else if (role === "project_manager") {
+    next.projectManagerAt = null;
     next.ztLeadAt = null;
   } else {
     next.ztLeadAt = null;
