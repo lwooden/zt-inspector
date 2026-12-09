@@ -15,7 +15,13 @@ import {
   ensureEnvironmentCatalogue,
   postureFromRows,
 } from "@/lib/queries/environments";
-import type { Project, ProjectPillarDetail, ProjectPosture, StatementSource } from "@/lib/types/projects";
+import type {
+  Project,
+  ProjectOutcomeDetail,
+  ProjectPillarDetail,
+  ProjectPosture,
+  StatementSource,
+} from "@/lib/types/projects";
 import {
   applyVerificationAttest,
   applyVerificationClear,
@@ -29,6 +35,7 @@ export type {
   PillarPosture,
   ProjectPosture,
   ProjectPillarDetail,
+  ProjectOutcomeDetail,
   PillarOutcomeAssessment,
 } from "@/lib/types/projects";
 
@@ -224,6 +231,24 @@ export async function getProjectPillarDetail(
     },
     level: summary.level,
     outcomes,
+  };
+}
+
+export async function getProjectOutcomeDetail(
+  projectId: number,
+  pillarId: number,
+  outcomeId: number,
+): Promise<ProjectOutcomeDetail | null> {
+  const detail = await getProjectPillarDetail(projectId, pillarId);
+  if (!detail) return null;
+
+  const outcome = detail.outcomes.find((item) => item.id === outcomeId);
+  if (!outcome) return null;
+
+  return {
+    projectId: detail.projectId,
+    pillar: detail.pillar,
+    outcome,
   };
 }
 

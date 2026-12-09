@@ -49,6 +49,7 @@ export default async function ProjectPillarPage({ params }: PillarPageProps) {
 
       <PillarLevelSections
         projectId={project.id}
+        pillarId={detail.pillar.id}
         environmentName={project.environmentName}
         outcomes={detail.outcomes}
       />
