@@ -5,6 +5,7 @@ import { ZT_LEVELS } from "@/lib/posture";
 type PillarLevelSectionsProps = {
   outcomes: PillarOutcomeAssessment[];
   projectId?: number;
+  pillarId?: number;
   environmentId?: number;
   environmentName?: string;
 };
@@ -15,6 +16,7 @@ function formatLevelLabel(level: string) {
 
 export function PillarLevelSections({
   projectId,
+  pillarId,
   environmentId,
   environmentName,
   outcomes,
@@ -40,6 +42,7 @@ export function PillarLevelSections({
                   <OutcomeStatementCard
                     key={outcome.id}
                     projectId={projectId}
+                    pillarId={pillarId}
                     environmentId={environmentId}
                     environmentName={environmentName}
                     outcome={outcome}

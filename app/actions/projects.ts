@@ -4,7 +4,12 @@ import { revalidatePath } from "next/cache";
 import { apiFetch, ApiError } from "@/lib/api";
 import type { ImplementationStatus } from "@/db/schema";
 import type { ProjectCapabilityProgress } from "@/lib/queries/projects";
-import type { Project, ProjectPillarDetail, ProjectPosture } from "@/lib/types/projects";
+import type {
+  Project,
+  ProjectOutcomeDetail,
+  ProjectPillarDetail,
+  ProjectPosture,
+} from "@/lib/types/projects";
 import type { VerificationRole } from "@/lib/verification";
 
 function revalidateProject(projectId: number | string) {
@@ -108,6 +113,21 @@ export async function fetchProjectPillarDetail(
   try {
     return await apiFetch<ProjectPillarDetail>(
       `/api/projects/${projectId}/pillars/${pillarId}`,
+    );
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  }
+}
+
+export async function fetchProjectOutcomeDetail(
+  projectId: number | string,
+  pillarId: number | string,
+  outcomeId: number | string,
+): Promise<ProjectOutcomeDetail | null> {
+  try {
+    return await apiFetch<ProjectOutcomeDetail>(
+      `/api/projects/${projectId}/pillars/${pillarId}/outcomes/${outcomeId}`,
     );
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null;

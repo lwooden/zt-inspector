@@ -61,3 +61,14 @@ export type ProjectPillarDetail = {
   level: PillarPostureLevel;
   outcomes: PillarOutcomeAssessment[];
 };
+
+export type ProjectOutcomeDetail = {
+  projectId: number;
+  pillar: {
+    id: number;
+    code: string;
+    name: string;
+    description: string;
+  };
+  outcome: PillarOutcomeAssessment;
+};
