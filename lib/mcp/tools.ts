@@ -1,5 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
+import { listCatalog } from "@/lib/queries/catalog";
 import { getEnvironment, getEnvironmentPosture, listEnvironments } from "@/lib/queries/environments";
 import { getProject, getProjectPosture, listProjects } from "@/lib/queries/projects";
 import type { PillarPosture } from "@/lib/types/projects";
@@ -148,6 +149,40 @@ export function registerMcpTools(server: McpServer) {
         environmentName: environment.name,
         pillars: mapPillars(posture.pillars),
       });
+    },
+  );
+
+  server.registerTool(
+    "listCatalog",
+    {
+      title: "List Catalog",
+      description:
+        "List every Zero Trust catalog capability with its pillar, code, name, capability description, and post-adjudication description.",
+      inputSchema: z.object({}),
+    },
+    async () => {
+      const entries = await listCatalog();
+      return textResult(entries);
+    },
+  );
+
+  server.registerTool(
+    "searchCatalog",
+    {
+      title: "Search Catalog",
+      description:
+        "Search Zero Trust catalog capabilities by pillar name, code, capability name, capability description, or post-adjudication description.",
+      inputSchema: z.object({
+        query: z
+          .string()
+          .trim()
+          .min(1)
+          .describe("Text to match against pillar, code, name, or either description"),
+      }),
+    },
+    async ({ query }) => {
+      const entries = await listCatalog(query);
+      return textResult(entries);
     },
   );
 }
