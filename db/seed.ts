@@ -213,6 +213,7 @@ async function main() {
 					code: item.code,
 					name: item.name,
 					definition: LOREM_IPSUM,
+					postAdjudicationDesc: LOREM_IPSUM,
 				})
 				.onConflictDoUpdate({
 					target: capabilities.code,
@@ -220,6 +221,7 @@ async function main() {
 						pillarId: pillar.id,
 						name: item.name,
 						definition: LOREM_IPSUM,
+						postAdjudicationDesc: LOREM_IPSUM,
 					},
 				});
 			capabilityCount += 1;

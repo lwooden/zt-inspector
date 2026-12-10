@@ -1,0 +1,27 @@
+node_modules
+.next
+out
+build
+coverage
+
+.git
+.cursor
+.vercel
+
+.env
+.env.*
+!.env.example
+
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md
+*.md
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
+*.pem
+
+# SQL migrations and the seed script are not part of the running server.
+drizzle
+db/seed.ts

@@ -7,6 +7,7 @@ const links = [
   { href: "/environments", label: "Environments" },
   { href: "/", label: "Projects" },
   { href: "/metrics", label: "Metrics" },
+  { href: "/catalog", label: "Catalog" },
   { href: "/zt-assistant", label: "ZT-Assistant" },
 ] as const;
 
