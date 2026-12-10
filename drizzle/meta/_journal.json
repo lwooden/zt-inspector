@@ -64,6 +64,13 @@
       "when": 1795470000000,
       "tag": "0008_statement_verification_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797000000000,
+      "tag": "0009_capability_post_adjudication",
+      "breakpoints": true
     }
   ]
 }

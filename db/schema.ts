@@ -42,6 +42,7 @@ export const capabilities = pgTable(
     code: text("code").notNull(),
     name: text("name").notNull(),
     definition: text("definition").notNull(),
+    postAdjudicationDesc: text("post_adjudication_desc").notNull().default(""),
   },
   (table) => [
     uniqueIndex("capabilities_code_unique").on(table.code),
