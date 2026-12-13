@@ -21,7 +21,3 @@ npm-debug.log*
 .DS_Store
 *.tsbuildinfo
 *.pem
-
-# SQL migrations and the seed script are not part of the running server.
-drizzle
-db/seed.ts
